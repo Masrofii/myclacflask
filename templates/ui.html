@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}FlaskCalc — Calculator{% endblock %}
+
+{% block content %}
+<div class="calc-wrap">
+    <div class="calc-card card">
+        <a class="back-link" href="/">← Back to home</a>
+        <div class="logo">FlaskCalc</div>
+        <h1>Calculator</h1>
+
+        <form action="/ui" method="post">
+            <label>Operation</label>
+            <div class="ops">
+                <button type="button" class="op-btn" data-op="add">+ Add</button>
+                <button type="button" class="op-btn" data-op="sub">− Sub</button>
+                <button type="button" class="op-btn" data-op="mul">× Mul</button>
+                <button type="button" class="op-btn" data-op="div">÷ Div</button>
+            </div>
+            <input type="hidden" id="op-hidden" name="op" value="add" />
+
+            <label>First Number</label>
+            <input type="number" name="int1" placeholder="e.g. 10" required />
+
+            <label>Second Number</label>
+            <input type="number" name="int2" placeholder="e.g. 5" required />
+
+            <button type="submit" class="submit-btn">Calculate →</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const btns = document.querySelectorAll('.op-btn');
+    const opInput = document.getElementById('op-hidden');
+    btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            opInput.value = btn.dataset.op;
+        });
+    });
+    // Pre-select first button
+    btns[0].classList.add('active');
+</script>
+{% endblock %}

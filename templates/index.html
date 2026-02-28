@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}FlaskCalc — Home{% endblock %}
+
+{% block content %}
+<div class="landing">
+
+    <div class="hero">
+        <div class="logo">FlaskCalc</div>
+        <h1>A simple calculator<br />powered by Flask</h1>
+        <p>Use the interactive UI or hit the REST API directly from your terminal or any HTTP client.</p>
+        <a class="cta" href="/ui">Open Calculator →</a>
+    </div>
+
+    <div class="docs card">
+        <h2>API Reference</h2>
+        <p class="note" style="margin-bottom:1.4rem;">
+            Every calculation follows the same URL pattern:
+            <code>/&lt;operation&gt;/&lt;int1&gt;/&lt;int2&gt;</code>
+        </p>
+
+        <div class="endpoint-grid">
+            <div class="endpoint">
+                <div class="tag">Addition</div>
+                <code>/add/10/5</code>
+                <div class="eg">→ returns <strong>15</strong></div>
+            </div>
+            <div class="endpoint">
+                <div class="tag">Subtraction</div>
+                <code>/sub/10/5</code>
+                <div class="eg">→ returns <strong>5</strong></div>
+            </div>
+            <div class="endpoint">
+                <div class="tag">Multiplication</div>
+                <code>/mul/10/5</code>
+                <div class="eg">→ returns <strong>50</strong></div>
+            </div>
+            <div class="endpoint">
+                <div class="tag">Division</div>
+                <code>/div/10/5</code>
+                <div class="eg">→ returns <strong>2.0</strong></div>
+            </div>
+        </div>
+
+        <p class="note">
+            ⚠️ <code>int1</code> and <code>int2</code> must be whole numbers.
+            Division by zero will return an error.
+        </p>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}FlaskCalc — Result{% endblock %}
+
+{% block content %}
+<div class="calc-wrap">
+    <div class="calc-card card">
+        <a class="back-link" href="/ui">← Calculate again</a>
+        <div class="logo">FlaskCalc</div>
+        <h1>Result</h1>
+
+        {% if error %}
+        <div class="error-box">⚠️ {{ error }}</div>
+        {% else %}
+        <div class="result-box">
+            <div class="result-label">Answer</div>
+            <div class="result-value">{{ result }}</div>
+            <div class="result-eq">{{ equation }}</div>
+        </div>
+        {% endif %}
+
+        <a class="again-link" href="/">← Back to home</a>
+    </div>
+</div>
+{% endblock %}
